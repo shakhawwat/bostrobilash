@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <defs>
+    <linearGradient id="promoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#650D23"/>
+      <stop offset="100%" stop-color="#420614"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#promoBg)"/>
+  <circle cx="1050" cy="200" r="180" fill="#C49B55" opacity="0.12"/>
+  <circle cx="150" cy="200" r="140" fill="#079F95" opacity="0.15"/>
+  <path d="M0 350 Q 300 320, 600 350 T 1200 350 L 1200 400 L 0 400 Z" fill="#C49B55" opacity="0.08"/>
+  <text x="600" y="190" font-family="'Hind Siliguri', sans-serif" font-size="34" font-weight="bold" fill="#FFF2D2" text-anchor="middle">পছন্দের পোশাকে ফুটে উঠুক আপনার ব্যক্তিত্ব</text>
+  <text x="600" y="240" font-family="'Hind Siliguri', sans-serif" font-size="18" fill="#FAF8F5" opacity="0.9" text-anchor="middle">ঐতিহ্য আর আধুনিকতার সমন্বয়ে বস্ত্রবিলাসের বিশেষ আয়োজন</text>
+</svg>

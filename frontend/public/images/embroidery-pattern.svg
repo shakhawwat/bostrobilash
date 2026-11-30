@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <!-- Stitch styles matching traditional hand embroidery with white cotton thread -->
+    <style>
+      .th-main {
+        fill: none;
+        stroke: #FFFFFF;
+        stroke-width: 1.35;
+        stroke-dasharray: 4 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .th-detail {
+        fill: none;
+        stroke: #FFFFFF;
+        stroke-width: 0.95;
+        stroke-dasharray: 2.8 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .th-accent {
+        fill: none;
+        stroke: #FFFFFF;
+        stroke-width: 1.1;
+        stroke-dasharray: 3.2 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .th-solid {
+        fill: none;
+        stroke: #FFFFFF;
+        stroke-width: 1.1;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .th-knot {
+        fill: #FFFFFF;
+        stroke: none;
+      }
+    </style>
+
+    <!-- 1. The Royal Bengali Kolka (আম কলকা / নকশী কলকা) -->
+    <g id="royal-kalka">
+      <!-- Floral Pedestal / Base Lotus -->
+      <path class="th-main" d="M -30,90 C -20,72 0,68 0,68 C 0,68 20,72 30,90 C 15,98 -15,98 -30,90 Z" />
+      <path class="th-detail" d="M -18,88 C -10,78 0,76 0,76 C 0,76 10,78 18,88" />
+      <path class="th-detail" d="M -42,94 C -28,84 0,80 0,80 C 0,80 28,84 42,94" />
+      <circle class="th-knot" cx="0" cy="86" r="2" />
+      <circle class="th-knot" cx="-10" cy="84" r="1.4" />
+      <circle class="th-knot" cx="10" cy="84" r="1.4" />
+
+      <!-- Outer Contour: Classic Bengali Mango/Paisley S-Curve -->
+      <!-- Smooth curving belly swelling on left, tapering up to an elegant spiraling crown -->
+      <path class="th-main" d="M 0,68 C -50,58 -88,18 -82,-42 C -76,-98 -30,-146 16,-180 C 38,-196 62,-192 68,-168 C 74,-142 42,-120 16,-98 C -10,-76 -18,-44 -14,-12 C -10,20 0,56 0,68" />
+
+      <!-- Paisley Crown / Spiraling Feather Tip (কলকার চূড়া) -->
+      <path class="th-accent" d="M 16,-180 C 30,-190 54,-186 58,-170 C 62,-154 44,-136 26,-120 C 12,-106 2,-90 6,-68" />
+      <path class="th-detail" d="M 28,-174 C 40,-182 50,-178 52,-168 C 54,-156 40,-142 26,-130" />
+      <circle class="th-knot" cx="48" cy="-164" r="2.2" />
+      <circle class="th-knot" cx="36" cy="-148" r="2" />
+      <circle class="th-knot" cx="24" cy="-132" r="1.8" />
+
+      <!-- Inner Concentric Border Stitching (দ্বৈত নকশা ফোঁড়) -->
+      <path class="th-detail" d="M -6,52 C -40,44 -70,12 -64,-34 C -58,-78 -20,-118 14,-146 C 26,-156 42,-152 40,-138 C 38,-124 20,-108 -2,-88 C -22,-68 -28,-38 -22,-10 C -18,14 -6,44 -6,52" />
+
+      <!-- Core Floral Spine / Climbing Vine (অভ্যন্তরীণ লতা) -->
+      <path class="th-main" d="M -14,34 C -32,8 -32,-28 -12,-62 C 0,-84 10,-96 10,-96" />
+      
+      <!-- Stitched Foliage Ribs & Florets inside the Kalka -->
+      <!-- Left side ribs -->
+      <path class="th-detail" d="M -24,20 C -40,14 -50,2 -52,-14" />
+      <path class="th-detail" d="M -28,-4 C -46,-12 -54,-28 -50,-48" />
+      <path class="th-detail" d="M -24,-30 C -38,-44 -42,-64 -32,-82" />
+      <path class="th-detail" d="M -12,-52 C -22,-70 -16,-90 -2,-104" />
+      
+      <!-- Right side ribs -->
+      <path class="th-detail" d="M -16,28 C -4,20 6,8 8,-6" />
+      <path class="th-detail" d="M -20,6 C -4,-2 8,-14 10,-30" />
+      <path class="th-detail" d="M -16,-18 C 0,-26 12,-40 14,-56" />
+
+      <!-- Center Seed French Knots (কাঁথা ফোঁড় ও পুঁতি) -->
+      <circle class="th-knot" cx="-24" cy="-14" r="2.2" />
+      <circle class="th-knot" cx="-28" cy="-36" r="2.2" />
+      <circle class="th-knot" cx="-18" cy="-58" r="2.2" />
+      <circle class="th-knot" cx="-4" cy="-78" r="2" />
+
+      <!-- Outer Spikes / Sunburst Radiations (সূর্যমুখী ফোঁড়) -->
+      <path class="th-detail" d="M -78,-16 L -90,-20" />
+      <path class="th-detail" d="M -82,-38 L -94,-44" />
+      <path class="th-detail" d="M -78,-62 L -90,-72" />
+      <path class="th-detail" d="M -68,-88 L -80,-100" />
+      <path class="th-detail" d="M -52,-114 L -62,-126" />
+      <path class="th-detail" d="M -30,-138 L -38,-152" />
+      <path class="th-detail" d="M -8,-160 L -14,-174" />
+
+      <!-- Delicate Buds on Outer Rays -->
+      <circle class="th-knot" cx="-92" cy="-21" r="1.8" />
+      <circle class="th-knot" cx="-96" cy="-45" r="1.8" />
+      <circle class="th-knot" cx="-92" cy="-74" r="1.8" />
+      <circle class="th-knot" cx="-82" cy="-102" r="1.8" />
+      <circle class="th-knot" cx="-64" cy="-128" r="1.8" />
+      <circle class="th-knot" cx="-40" cy="-154" r="1.8" />
+      <circle class="th-knot" cx="-16" cy="-176" r="1.8" />
+    </g>
+
+    <!-- 2. Traditional Bengali Lotus Mandala (অষ্টদল পদ্মফুল) -->
+    <g id="bengali-lotus">
+      <!-- Center Ring & Seed Pod -->
+      <circle class="th-main" cx="0" cy="0" r="10" />
+      <circle class="th-detail" cx="0" cy="0" r="16" stroke-dasharray="2.5 2" />
+      <circle class="th-knot" cx="0" cy="0" r="3" />
+      <circle class="th-knot" cx="-6" cy="-6" r="1.4" />
+      <circle class="th-knot" cx="6" cy="-6" r="1.4" />
+      <circle class="th-knot" cx="-6" cy="6" r="1.4" />
+      <circle class="th-knot" cx="6" cy="6" r="1.4" />
+
+      <!-- 8 Stitched Lotus Petals with Delicate Spine Veins -->
+      <!-- Top -->
+      <path class="th-main" d="M -9,-14 C -14,-30 0,-46 0,-54 C 0,-46 14,-30 9,-14" />
+      <path class="th-detail" d="M 0,-16 L 0,-44" />
+      <circle class="th-knot" cx="0" cy="-58" r="2.2" />
+
+      <!-- Bottom -->
+      <path class="th-main" d="M -9,14 C -14,30 0,46 0,54 C 0,46 14,30 9,14" />
+      <path class="th-detail" d="M 0,16 L 0,44" />
+      <circle class="th-knot" cx="0" cy="58" r="2.2" />
+
+      <!-- Left -->
+      <path class="th-main" d="M -14,-9 C -30,-14 -46,0 -54,0 C -46,0 -30,14 -14,9" />
+      <path class="th-detail" d="M -16,0 L -44,0" />
+      <circle class="th-knot" cx="-58" cy="0" r="2.2" />
+
+      <!-- Right -->
+      <path class="th-main" d="M 14,-9 C 30,-14 46,0 54,0 C 46,0 30,14 14,9" />
+      <path class="th-detail" d="M 16,0 L 44,0" />
+      <circle class="th-knot" cx="58" cy="0" r="2.2" />
+
+      <!-- 4 Diagonal Petals -->
+      <path class="th-accent" d="M -8,-8 C -24,-24 -32,-34 -38,-38 C -34,-32 -24,-24 -8,-8" />
+      <circle class="th-knot" cx="-40" cy="-40" r="2" />
+
+      <path class="th-accent" d="M 8,-8 C 24,-24 32,-34 38,-38 C 34,-32 24,-24 8,-8" />
+      <circle class="th-knot" cx="40" cy="-40" r="2" />
+
+      <path class="th-accent" d="M -8,8 C -24,24 -32,34 -38,38 C -34,32 -24,24 -8,8" />
+      <circle class="th-knot" cx="-40" cy="40" r="2" />
+
+      <path class="th-accent" d="M 8,8 C 24,24 32,34 38,38 C 34,32 24,24 8,8" />
+      <circle class="th-knot" cx="40" cy="40" r="2" />
+
+      <!-- Outer Stitched Ring of Kantha Dots -->
+      <circle class="th-detail" cx="0" cy="0" r="68" stroke-dasharray="3.5 3.5" />
+    </g>
+
+    <!-- 3. Bengali Creeping Vine with Paan/Mango Leaves (নকশী লতাপাতা) -->
+    <g id="creeping-vine">
+      <path class="th-main" d="M -120,-30 C -60,-80 -10,-68 40,-30 C 85,8 130,-5 160,-50" />
+      
+      <!-- Leaf 1 (Top Left) -->
+      <path class="th-accent" d="M -60,-70 C -66,-92 -50,-106 -36,-110 C -38,-96 -45,-84 -60,-70 Z" />
+      <path class="th-detail" d="M -58,-74 L -40,-102" />
+      <circle class="th-knot" cx="-36" cy="-112" r="2" />
+
+      <!-- Leaf 2 (Mid Top) -->
+      <path class="th-accent" d="M -10,-64 C -4,-84 14,-96 26,-98 C 20,-84 10,-74 -10,-64 Z" />
+      <path class="th-detail" d="M -7,-68 L 18,-92" />
+      <circle class="th-knot" cx="28" cy="-100" r="2" />
+
+      <!-- Leaf 3 (Right) -->
+      <path class="th-accent" d="M 50,-24 C 62,-8 80,-2 94,-4 C 84,-14 72,-20 50,-24 Z" />
+      <path class="th-detail" d="M 56,-20 L 84,-8" />
+      <circle class="th-knot" cx="96" cy="-5" r="2" />
+
+      <!-- Tendrils (লতার প্যাঁচানো ডগা) -->
+      <path class="th-detail" d="M 100,-8 C 120,-8 132,-22 126,-36 C 120,-48 106,-44 110,-34 C 114,-24 124,-26 124,-28" />
+      <path class="th-detail" d="M -25,-60 C -42,-50 -50,-34 -44,-20 C -38,-8 -22,-14 -26,-24" />
+    </g>
+
+    <!-- 4. Traditional Bokul Florets (বকুল ফুল) -->
+    <g id="bokul-floret">
+      <circle class="th-knot" cx="0" cy="0" r="2.4" />
+      <path class="th-detail" d="M 0,-4 L 0,-11 M 0,4 L 0,11 M -4,0 L -11,0 M 4,0 L 11,0" />
+      <path class="th-detail" d="M -3,-3 L -8,-8 M 3,-3 L 8,-8 M -3,3 L -8,8 M 3,3 L 8,8" />
+      <circle class="th-knot" cx="0" cy="-13" r="1.4" />
+      <circle class="th-knot" cx="0" cy="13" r="1.4" />
+      <circle class="th-knot" cx="-13" cy="0" r="1.4" />
+      <circle class="th-knot" cx="13" cy="0" r="1.4" />
+    </g>
+
+    <!-- 5. Seamless Seam Blossoms for 100% Invisible Tile Junctions -->
+    <g id="seam-blossom-v">
+      <!-- Placed on vertical seam (x=0 and x=600) -->
+      <path class="th-main" d="M 0,-36 C 26,-28 38,-15 38,0 C 38,15 26,28 0,36" />
+      <path class="th-detail" d="M 0,-24 C 18,-18 24,-10 24,0 C 24,10 18,18 0,24" />
+      <path class="th-accent" d="M 0,0 L 34,0" />
+      <circle class="th-knot" cx="38" cy="0" r="2.2" />
+      <path class="th-detail" d="M 0,-16 L 26,-8" />
+      <path class="th-detail" d="M 0,16 L 26,8" />
+    </g>
+
+    <g id="seam-blossom-h">
+      <!-- Placed on horizontal seam (y=0 and y=600) -->
+      <path class="th-main" d="M -36,0 C -28,26 -15,38 0,38 C 15,38 28,26 36,0" />
+      <path class="th-detail" d="M -24,0 C -18,18 -10,24 0,24 C 10,24 18,18 24,0" />
+      <path class="th-accent" d="M 0,0 L 0,34" />
+      <circle class="th-knot" cx="0" cy="38" r="2.2" />
+      <path class="th-detail" d="M -16,0 L -8,26" />
+      <path class="th-detail" d="M 16,0 L 8,26" />
+    </g>
+  </defs>
+
+  <!-- ================= CANVAS COMPOSITION ================= -->
+  <!-- Seamless Boundary Blossoms -->
+  <use href="#seam-blossom-v" x="0" y="300" />
+  <use href="#seam-blossom-v" x="600" y="300" transform="scale(-1, 1) translate(-600, 0)" />
+
+  <use href="#seam-blossom-h" x="300" y="0" />
+  <use href="#seam-blossom-h" x="300" y="600" transform="scale(1, -1) translate(0, -600)" />
+
+  <!-- 4 Corner Florets for Seamless Corners -->
+  <use href="#bokul-floret" x="0" y="0" />
+  <use href="#bokul-floret" x="600" y="0" />
+  <use href="#bokul-floret" x="0" y="600" />
+  <use href="#bokul-floret" x="600" y="600" />
+
+  <!-- Primary Royal Kalka (Majestic Mango Paisley) -->
+  <g transform="translate(185, 290) rotate(-10) scale(0.92)">
+    <use href="#royal-kalka" />
+  </g>
+
+  <!-- Secondary Mirrored Kalka gracefully counterbalancing -->
+  <g transform="translate(440, 460) scale(-0.84, 0.84) rotate(35)">
+    <use href="#royal-kalka" />
+  </g>
+
+  <!-- Blooming Lotus Mandala -->
+  <g transform="translate(435, 160) scale(0.88)">
+    <use href="#bengali-lotus" />
+  </g>
+
+  <!-- Upper Creeping Vine Spray -->
+  <g transform="translate(205, 95) rotate(10) scale(0.86)">
+    <use href="#creeping-vine" />
+  </g>
+
+  <!-- Lower Creeping Vine Spray -->
+  <g transform="translate(230, 500) rotate(-165) scale(0.82)">
+    <use href="#creeping-vine" />
+  </g>
+
+  <!-- Decorative Bokul Florets elegantly distributed in negative space -->
+  <use href="#bokul-floret" x="85" y="150" transform="scale(0.9)" />
+  <use href="#bokul-floret" x="320" y="260" transform="scale(1.05)" />
+  <use href="#bokul-floret" x="535" y="310" transform="scale(0.85)" />
+  <use href="#bokul-floret" x="95" y="470" transform="scale(0.9)" />
+  <use href="#bokul-floret" x="480" y="45" transform="scale(0.8)" />
+  <use href="#bokul-floret" x="140" y="565" transform="scale(0.85)" />
+  <use href="#bokul-floret" x="495" y="565" transform="scale(0.85)" />
+
+</svg>

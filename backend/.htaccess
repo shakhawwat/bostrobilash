@@ -1,0 +1,16 @@
+# Bostrobilash API - LiteSpeed Cache & Anti-Stale Caching Rules
+<IfModule mod_headers.c>
+    # Disable LiteSpeed public caching and browser caching for all dynamic API endpoints
+    <FilesMatch "\.(php|cgi|pl|py|js)$">
+        Header set Cache-Control "private, no-store, no-cache, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+        Header set X-LiteSpeed-Cache-Control "no-cache"
+    </FilesMatch>
+
+    # Permit cross-origin loading of product uploads & public media
+    <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico)$">
+        Header set Cross-Origin-Resource-Policy "cross-origin"
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+</IfModule>

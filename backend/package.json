@@ -1,0 +1,28 @@
+{
+  "name": "bostrobilash-backend",
+  "version": "0.1.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed:catalog": "node scripts/seed-catalog.js --confirm",
+    "import:products": "node scripts/import-products.js",
+    "create:admin": "node scripts/create-admin.js",
+    "reset:admin": "node scripts/reset-admin-password.js",
+    "list:admin": "node scripts/reset-admin-password.js --list"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.5",
+    "connect-mongo": "^5.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.9.5",
+    "multer": "^2.5.0"
+  }
+}

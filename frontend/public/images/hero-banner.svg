@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#FFF2D2"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#650D23"/>
+      <stop offset="100%" stop-color="#079F95"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#heroBg)"/>
+  <circle cx="400" cy="300" r="220" fill="#650D23" opacity="0.04"/>
+  <circle cx="400" cy="300" r="160" fill="#079F95" opacity="0.05"/>
+  <path d="M300 200 C350 160, 450 160, 500 200 C540 260, 520 380, 480 440 C440 470, 360 470, 320 440 C280 380, 260 260, 300 200 Z" fill="none" stroke="#650D23" stroke-width="2" stroke-dasharray="4 4" opacity="0.4"/>
+  <path d="M360 250 L440 250 L460 410 L340 410 Z" fill="#650D23" opacity="0.12" rx="8"/>
+  <circle cx="400" cy="220" r="30" fill="#C49B55" opacity="0.2"/>
+  <text x="400" y="340" font-family="'Hind Siliguri', sans-serif" font-size="28" font-weight="bold" fill="#650D23" text-anchor="middle">বস্ত্রবিলাস</text>
+  <text x="400" y="380" font-family="'Hind Siliguri', sans-serif" font-size="16" fill="#079F95" text-anchor="middle">আভিজাত্যের প্রতিটি বুনন</text>
+</svg>

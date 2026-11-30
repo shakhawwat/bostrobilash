@@ -1,0 +1,50 @@
+# ==============================================================================
+# BOSTROBILASH — PRODUCTION APACHE .HTACCESS FOR CPANEL PUBLIC_HTML
+# React + Vite Single Page Application (SPA) Routing & Performance Rules
+# ==============================================================================
+
+DirectoryIndex index.html
+
+# 1. SPA Rewriting
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Do not rewrite genuine static files, directories, or symlinks
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d [OR]
+  RewriteCond %{REQUEST_FILENAME} -l
+  RewriteRule ^ - [L]
+
+  # Never rewrite backend API or proxy paths to index.html
+  RewriteCond %{REQUEST_URI} ^/api/ [NC]
+  RewriteRule ^ - [L]
+
+  # Fallback all other client-side routes (/shop, /product/*, /admin/*, etc.) to index.html
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# 2. Cache Optimization & Anti-Stale Policies
+<IfModule mod_headers.c>
+  # Never cache index.html: ensures immediate delivery of new bundle versions after deploys
+  <Files "index.html">
+    Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </Files>
+
+  # Cache Vite hashed assets (/assets/*.js, /assets/*.css) aggressively for 1 year
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Cache images and web fonts for 7 days with stale-while-revalidate
+  <FilesMatch "\.(png|jpg|jpeg|webp|svg|gif|ico|woff|woff2|ttf|eot)$">
+    Header set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+  </FilesMatch>
+</IfModule>
+
+# 3. Gzip / Deflate Compression for Faster Page Loads
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>

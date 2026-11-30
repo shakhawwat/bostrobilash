@@ -1,0 +1,1267 @@
+/* ==========================================================================
+   BOSTROBILASH ADMIN PANEL — DESIGN SYSTEM TOKENS (LIGHT THEME ONLY)
+   Scoped to .bb-admin-layout and .admin-login-page
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --admin-brand-primary: #650D23;
+  --admin-brand-hover: #4F0A1B;
+  --admin-brand-accent: #D9C29A;
+  --admin-brand-light: #F5EBEE;
+
+  /* Surfaces & Backgrounds */
+  --admin-bg-page: #F4F6FA;
+  --admin-bg-card: #FFFFFF;
+  --admin-bg-sidebar: #FFFFFF;
+  --admin-bg-sidebar-active: #F5EBEE;
+  --admin-text-sidebar-active: #650D23;
+  
+  /* Text Contrast Tokens (WCAG AA Compliant) */
+  --admin-text-primary: #172033;
+  --admin-text-secondary: #475569;
+  --admin-text-muted: #606975;
+  --admin-text-placeholder: #64748B;
+  
+  /* Borders */
+  --admin-border: #E2E8F0;
+  --admin-border-input: #94A3B8;
+
+  /* Semantic Module Primary Colors */
+  --admin-blue: #2563EB;
+  --admin-green: #15803D;
+  --admin-red: #B91C1C;
+  --admin-orange: #C2410C;
+  --admin-purple: #7C3AED;
+  --admin-teal: #0F766E;
+  --admin-pink: #BE185D;
+  --admin-indigo: #4338CA;
+  --admin-burgundy: #650D23;
+  --admin-sky: #0284C7;
+  --admin-amber: #D97706;
+  --admin-slate: #475569;
+
+  /* Soft Pastel Background Colors */
+  --admin-blue-bg: #EAF1FF;
+  --admin-green-bg: #EAF8EE;
+  --admin-red-bg: #FFF0F0;
+  --admin-orange-bg: #FFF3E5;
+  --admin-purple-bg: #F3ECFF;
+  --admin-teal-bg: #E7F8F5;
+  --admin-pink-bg: #FCEAF4;
+  --admin-indigo-bg: #EEF0FF;
+  --admin-burgundy-bg: #F5EBEE;
+  --admin-sky-bg: #E0F2FE;
+  --admin-amber-bg: #FEF3C7;
+  --admin-slate-bg: #F1F5F9;
+
+  /* Semantic Status Tokens */
+  --admin-success-text: #15803D;
+  --admin-success-bg: #EAF8EE;
+  --admin-warning-text: #C2410C;
+  --admin-warning-bg: #FFF3E5;
+  --admin-error-text: #B91C1C;
+  --admin-error-bg: #FFF0F0;
+  --admin-info-text: #2563EB;
+  --admin-info-bg: #EAF1FF;
+
+  --admin-font-size-base: 16px;
+  --admin-font-size-title: 28px;
+  --admin-font-size-section: 20px;
+  --admin-font-size-card: 18px;
+  --admin-font-size-table: 15px;
+  --admin-font-size-secondary: 14px;
+  --admin-font-size-financial: 30px;
+}
+
+/* User Text Size Scaling Modes */
+.bb-admin-layout.text-size-large {
+  --admin-font-size-base: 18px;
+  --admin-font-size-title: 32px;
+  --admin-font-size-section: 22px;
+  --admin-font-size-card: 20px;
+  --admin-font-size-table: 16px;
+  --admin-font-size-secondary: 15px;
+  --admin-font-size-financial: 34px;
+}
+
+.bb-admin-layout.text-size-xl {
+  --admin-font-size-base: 20px;
+  --admin-font-size-title: 36px;
+  --admin-font-size-section: 24px;
+  --admin-font-size-card: 22px;
+  --admin-font-size-table: 18px;
+  --admin-font-size-secondary: 16px;
+  --admin-font-size-financial: 38px;
+}
+
+/* Base Admin Shell — Fixed Viewport Architecture */
+.bb-admin-layout {
+  height: 100vh;
+  height: 100dvh;
+  width: 100vw;
+  display: flex;
+  overflow: hidden;
+  background-color: var(--admin-bg-page);
+  color: var(--admin-text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: var(--admin-font-size-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sidebar — Fixed Viewport Height & Independent Scrolling */
+.bb-admin-sidebar {
+  width: 250px;
+  background-color: var(--admin-bg-sidebar);
+  border-right: 1px solid var(--admin-border);
+  flex-shrink: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width 0.2s ease, transform 0.2s ease;
+  z-index: 1040;
+  position: relative;
+}
+
+.bb-admin-sidebar.collapsed {
+  width: 78px;
+}
+
+.bb-admin-sidebar-header {
+  height: 64px;
+  flex-shrink: 0;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--admin-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #FFFFFF;
+  z-index: 2;
+}
+
+.bb-admin-sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 0.75rem 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+.bb-admin-sidebar-nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+.bb-admin-sidebar-nav::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 4px;
+}
+
+.bb-admin-sidebar-footer {
+  flex-shrink: 0;
+  padding: 0.5rem;
+  border-top: 1px solid var(--admin-border);
+  background-color: #FFFFFF;
+  z-index: 2;
+}
+
+.bb-admin-nav-group {
+  margin-bottom: 0.35rem;
+}
+
+/* Accordion Group Trigger Button */
+.bb-admin-nav-group-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.85rem;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--admin-text-primary);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  text-align: left;
+}
+
+.bb-admin-nav-group-btn:hover {
+  background-color: #F3F4F6;
+  color: var(--admin-brand-primary);
+}
+
+.bb-admin-nav-group-btn.has-active {
+  color: var(--admin-brand-primary);
+}
+
+.bb-admin-nav-group-title {
+  padding: 0.5rem 0.85rem 0.25rem;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--admin-text-secondary);
+  font-weight: 700;
+}
+
+.bb-admin-sidebar.collapsed .bb-admin-nav-group-title,
+.bb-admin-sidebar.collapsed .bb-admin-nav-group-btn span,
+.bb-admin-sidebar.collapsed .bb-admin-group-chevron {
+  display: none;
+}
+
+/* Accordion Submenu Collapsible Container */
+.bb-admin-group-items {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: max-height 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+
+.bb-admin-group-items.collapsed {
+  max-height: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bb-admin-group-items.expanded {
+  max-height: 500px;
+  opacity: 1;
+}
+
+.bb-admin-group-chevron {
+  transition: transform 0.2s ease;
+  color: #9CA3AF;
+  flex-shrink: 0;
+}
+
+.bb-admin-group-chevron.expanded {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-admin-group-items,
+  .bb-admin-group-chevron {
+    transition: none !important;
+  }
+}
+
+.bb-admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  color: var(--admin-text-primary);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  margin-bottom: 2px;
+  min-height: 44px;
+}
+
+.bb-admin-nav-sublink {
+  padding-left: 2.25rem;
+  font-size: 14px;
+}
+
+.bb-admin-sidebar.collapsed .bb-admin-nav-sublink {
+  padding-left: 0.65rem;
+}
+
+.bb-admin-nav-link:hover {
+  background-color: #F3F4F6;
+  color: var(--admin-brand-primary);
+}
+
+.bb-admin-nav-link.active {
+  background-color: var(--admin-bg-sidebar-active);
+  color: var(--admin-text-sidebar-active);
+  font-weight: 600;
+}
+
+.bb-admin-sidebar.collapsed .bb-admin-nav-link {
+  justify-content: center;
+  padding: 0.65rem;
+}
+
+.bb-admin-sidebar.collapsed .bb-admin-nav-text {
+  display: none;
+}
+
+/* Header — Fixed Top Bar */
+.bb-admin-header {
+  height: 64px;
+  flex-shrink: 0;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--admin-border);
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1020;
+}
+
+/* Workspace & Independent Content Scroll */
+.bb-admin-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bb-admin-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.75rem 2rem;
+  max-width: 1600px;
+  width: 100%;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+.bb-admin-content::-webkit-scrollbar {
+  width: 7px;
+}
+
+.bb-admin-content::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 4px;
+}
+
+/* Cards & Surfaces */
+.bb-admin-card {
+  background-color: var(--admin-bg-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+/* Forms & Inputs */
+.bb-admin-layout .form-label {
+  font-size: var(--admin-font-size-base);
+  font-weight: 600;
+  color: var(--admin-text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.bb-admin-layout .form-control,
+.bb-admin-layout .form-select {
+  height: 46px;
+  font-size: var(--admin-font-size-base);
+  color: var(--admin-text-primary);
+  background-color: #FFFFFF;
+  border: 1px solid var(--admin-border-input);
+  border-radius: 6px;
+  padding: 0.5rem 0.85rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bb-admin-layout .form-control:focus,
+.bb-admin-layout .form-select:focus {
+  border-color: var(--admin-brand-primary);
+  box-shadow: 0 0 0 3px rgba(101, 13, 35, 0.12);
+  outline: none;
+}
+
+.bb-admin-layout textarea.form-control {
+  height: auto;
+  min-height: 90px;
+}
+
+.bb-admin-layout .form-control::placeholder {
+  color: var(--admin-text-placeholder);
+}
+
+/* Buttons */
+.bb-admin-layout .btn {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 0 1.25rem;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.bb-admin-layout .btn-sm {
+  height: 36px;
+  font-size: 13.5px;
+  padding: 0 0.85rem;
+}
+
+.bb-admin-layout .btn-primary {
+  background-color: var(--admin-brand-primary);
+  border-color: var(--admin-brand-primary);
+  color: #FFFFFF;
+}
+
+.bb-admin-layout .btn-primary:hover {
+  background-color: var(--admin-brand-hover);
+  border-color: var(--admin-brand-hover);
+  color: #FFFFFF;
+}
+
+.bb-admin-layout .btn-outline-secondary {
+  background-color: #FFFFFF;
+  border-color: var(--admin-border-input);
+  color: var(--admin-text-primary);
+}
+
+.bb-admin-layout .btn-outline-secondary:hover {
+  background-color: #F3F4F6;
+  border-color: #6B7280;
+  color: #111827;
+}
+
+/* Phase 07: Universal Action Button System */
+.bb-admin-layout .btn-blue {
+  background-color: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+}
+.bb-admin-layout .btn-blue:hover {
+  background-color: #1D4ED8;
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+}
+
+.bb-admin-layout .btn-burgundy {
+  background-color: #650D23;
+  border-color: #650D23;
+  color: #FFFFFF;
+}
+.bb-admin-layout .btn-burgundy:hover {
+  background-color: #4F0A1B;
+  border-color: #4F0A1B;
+  color: #FFFFFF;
+}
+
+.bb-admin-layout .btn-green {
+  background-color: #15803D;
+  border-color: #15803D;
+  color: #FFFFFF;
+}
+.bb-admin-layout .btn-green:hover {
+  background-color: #166534;
+  border-color: #166534;
+  color: #FFFFFF;
+}
+
+.bb-admin-layout .btn-indigo {
+  background-color: #4338CA;
+  border-color: #4338CA;
+  color: #FFFFFF;
+}
+.bb-admin-layout .btn-indigo:hover {
+  background-color: #3730A3;
+  border-color: #3730A3;
+  color: #FFFFFF;
+}
+
+.bb-admin-layout .btn-red {
+  background-color: #B91C1C;
+  border-color: #B91C1C;
+  color: #FFFFFF;
+}
+.bb-admin-layout .btn-red:hover {
+  background-color: #991B1B;
+  border-color: #991B1B;
+  color: #FFFFFF;
+}
+
+.bb-admin-layout .btn-purple {
+  background-color: #7C3AED;
+  border-color: #7C3AED;
+  color: #FFFFFF;
+}
+.bb-admin-layout .btn-purple:hover {
+  background-color: #6D28D9;
+  border-color: #6D28D9;
+  color: #FFFFFF;
+}
+
+.bb-admin-layout .btn-teal {
+  background-color: #0F766E;
+  border-color: #0F766E;
+  color: #FFFFFF;
+}
+.bb-admin-layout .btn-teal:hover {
+  background-color: #115E59;
+  border-color: #115E59;
+  color: #FFFFFF;
+}
+
+.bb-admin-layout .btn-slate {
+  background-color: #475569;
+  border-color: #475569;
+  color: #FFFFFF;
+}
+.bb-admin-layout .btn-slate:hover {
+  background-color: #334155;
+  border-color: #334155;
+  color: #FFFFFF;
+}
+
+/* Section 05: Action Buttons (Filled & Strongly Outlined with High Contrast) */
+.bb-admin-layout .btn-action-view {
+  background-color: #EAF1FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+  font-weight: 600;
+}
+.bb-admin-layout .btn-action-view:hover {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  border-color: #1D4ED8;
+}
+
+.bb-admin-layout .btn-action-edit {
+  background-color: #EEF0FF;
+  color: #4338CA;
+  border: 1px solid #C7D2FE;
+  font-weight: 600;
+}
+.bb-admin-layout .btn-action-edit:hover {
+  background-color: #4338CA;
+  color: #FFFFFF;
+  border-color: #4338CA;
+}
+
+.bb-admin-layout .btn-action-save,
+.bb-admin-layout .btn-action-confirm {
+  background-color: #15803D;
+  color: #FFFFFF;
+  border: 1px solid #15803D;
+  font-weight: 600;
+}
+.bb-admin-layout .btn-action-save:hover,
+.bb-admin-layout .btn-action-confirm:hover {
+  background-color: #166534;
+  color: #FFFFFF;
+  border-color: #166534;
+}
+
+.bb-admin-layout .btn-action-invoice {
+  background-color: #650D23;
+  color: #FFFFFF;
+  border: 1px solid #650D23;
+  font-weight: 600;
+}
+.bb-admin-layout .btn-action-invoice:hover {
+  background-color: #4F0A1B;
+  color: #FFFFFF;
+  border-color: #4F0A1B;
+}
+
+.bb-admin-layout .btn-action-print {
+  background-color: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+  font-weight: 600;
+}
+.bb-admin-layout .btn-action-print:hover {
+  background-color: #475569;
+  color: #FFFFFF;
+  border-color: #475569;
+}
+
+.bb-admin-layout .btn-action-export {
+  background-color: #F3ECFF;
+  color: #6D28D9;
+  border: 1px solid #DDD6FE;
+  font-weight: 600;
+}
+.bb-admin-layout .btn-action-export:hover {
+  background-color: #6D28D9;
+  color: #FFFFFF;
+  border-color: #6D28D9;
+}
+
+.bb-admin-layout .btn-action-receive {
+  background-color: #E7F8F5;
+  color: #0F766E;
+  border: 1px solid #99F6E4;
+  font-weight: 600;
+}
+.bb-admin-layout .btn-action-receive:hover {
+  background-color: #0F766E;
+  color: #FFFFFF;
+  border-color: #0F766E;
+}
+
+.bb-admin-layout .btn-action-delete,
+.bb-admin-layout .btn-action-cancel,
+.bb-admin-layout .btn-action-refund {
+  background-color: #FDECEC;
+  color: #B91C1C;
+  border: 1px solid #FECDD3;
+  font-weight: 600;
+}
+.bb-admin-layout .btn-action-delete:hover,
+.bb-admin-layout .btn-action-cancel:hover,
+.bb-admin-layout .btn-action-refund:hover {
+  background-color: #B91C1C;
+  color: #FFFFFF;
+  border-color: #B91C1C;
+}
+
+/* Tables */
+.bb-admin-table-wrapper {
+  background-color: #FFFFFF;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.bb-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0;
+}
+
+.bb-admin-table thead {
+  background-color: #F8F9FA;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.bb-admin-table thead th {
+  padding: 0.85rem 1rem;
+  font-size: 14px;
+  font-weight: 700;
+  color: #172033;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border: none;
+}
+
+.bb-admin-table tbody tr {
+  border-bottom: 1px solid var(--admin-border);
+  min-height: 52px;
+  transition: background-color 0.15s ease;
+}
+
+.bb-admin-table tbody tr:hover {
+  background-color: #F9FAFB;
+}
+
+.bb-admin-table tbody td {
+  padding: 0.85rem 1rem;
+  font-size: 15px;
+  color: #334155;
+  vertical-align: middle;
+  border: none;
+}
+
+/* Phase 08: Status Badge System */
+.bb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 9999px;
+  line-height: 1;
+}
+
+.bb-badge-success, .bb-badge-green {
+  background-color: var(--admin-green-bg);
+  color: var(--admin-green);
+}
+
+.bb-badge-warning, .bb-badge-orange {
+  background-color: var(--admin-orange-bg);
+  color: var(--admin-orange);
+}
+
+.bb-badge-danger, .bb-badge-red {
+  background-color: var(--admin-red-bg);
+  color: var(--admin-red);
+}
+
+.bb-badge-info, .bb-badge-blue {
+  background-color: var(--admin-blue-bg);
+  color: var(--admin-blue);
+}
+
+.bb-badge-purple {
+  background-color: var(--admin-purple-bg);
+  color: var(--admin-purple);
+}
+
+.bb-badge-teal {
+  background-color: var(--admin-teal-bg);
+  color: var(--admin-teal);
+}
+
+.bb-badge-pink {
+  background-color: var(--admin-pink-bg);
+  color: var(--admin-pink);
+}
+
+.bb-badge-indigo {
+  background-color: var(--admin-indigo-bg);
+  color: var(--admin-indigo);
+}
+
+.bb-badge-burgundy {
+  background-color: var(--admin-burgundy-bg);
+  color: var(--admin-burgundy);
+}
+
+.bb-badge-sky {
+  background-color: var(--admin-sky-bg);
+  color: var(--admin-sky);
+}
+
+.bb-badge-amber {
+  background-color: var(--admin-amber-bg);
+  color: var(--admin-amber);
+}
+
+.bb-badge-slate {
+  background-color: var(--admin-slate-bg);
+  color: var(--admin-slate);
+}
+
+.bb-badge-neutral {
+  background-color: #F1F5F9;
+  color: #475569;
+}
+
+/* Phase 08: Universal Status Badge System & Semantic Mappings (WCAG AA Compliant) */
+.bb-admin-layout .status-badge,
+.bb-admin-layout .bb-status-badge,
+.admin-app .status-badge,
+.admin-app .bb-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  border-radius: 6px;
+  white-space: nowrap;
+  background-color: var(--status-bg, #F1F5F9);
+  color: var(--status-text, #475569) !important;
+  border: 1px solid var(--status-border, transparent);
+  opacity: 1;
+}
+
+/* Bootstrap Badge Specificity Override */
+.bb-admin-layout .badge {
+  --bs-badge-color: inherit;
+  color: inherit;
+}
+.bb-admin-layout .badge.bg-light {
+  background-color: #F1F5F9 !important;
+  color: #172033 !important;
+  border: 1px solid #E2E8F0 !important;
+}
+.bb-admin-layout .badge.bg-secondary {
+  background-color: #E2E8F0 !important;
+  color: #475569 !important;
+}
+.bb-admin-layout .badge.bg-success-subtle {
+  background-color: #EAF8EE !important;
+  color: #166534 !important;
+}
+.bb-admin-layout .badge.bg-danger-subtle {
+  background-color: #FDECEC !important;
+  color: #B91C1C !important;
+}
+
+/* Status Semantic Modifiers - Explicit Foreground and Background Colors */
+.bb-admin-layout .status-pending,
+.admin-app .status-pending {
+  --status-bg: #FFF3E5;
+  --status-text: #9A3412;
+  --status-border: #FED7AA;
+  background-color: #FFF3E5 !important;
+  color: #9A3412 !important;
+  border-color: #FED7AA !important;
+}
+
+.bb-admin-layout .status-confirmed,
+.admin-app .status-confirmed {
+  --status-bg: #EAF1FF;
+  --status-text: #1D4ED8;
+  --status-border: #BFDBFE;
+  background-color: #EAF1FF !important;
+  color: #1D4ED8 !important;
+  border-color: #BFDBFE !important;
+}
+
+.bb-admin-layout .status-processing,
+.admin-app .status-processing,
+.bb-admin-layout .status-packed,
+.admin-app .status-packed {
+  --status-bg: #F3ECFF;
+  --status-text: #6D28D9;
+  --status-border: #DDD6FE;
+  background-color: #F3ECFF !important;
+  color: #6D28D9 !important;
+  border-color: #DDD6FE !important;
+}
+
+.bb-admin-layout .status-shipped,
+.admin-app .status-shipped {
+  --status-bg: #EEF0FF;
+  --status-text: #3730A3;
+  --status-border: #C7D2FE;
+  background-color: #EEF0FF !important;
+  color: #3730A3 !important;
+  border-color: #C7D2FE !important;
+}
+
+.bb-admin-layout .status-delivered,
+.admin-app .status-delivered,
+.bb-admin-layout .status-completed,
+.admin-app .status-completed {
+  --status-bg: #EAF8EE;
+  --status-text: #166534;
+  --status-border: #BBF7D0;
+  background-color: #EAF8EE !important;
+  color: #166534 !important;
+  border-color: #BBF7D0 !important;
+}
+
+.bb-admin-layout .status-paid,
+.admin-app .status-paid {
+  --status-bg: #EAF8EE;
+  --status-text: #166534;
+  --status-border: #BBF7D0;
+  background-color: #EAF8EE !important;
+  color: #166534 !important;
+  border-color: #BBF7D0 !important;
+}
+
+.bb-admin-layout .status-unpaid,
+.admin-app .status-unpaid {
+  --status-bg: #FDECEC;
+  --status-text: #B91C1C;
+  --status-border: #FECDD3;
+  background-color: #FDECEC !important;
+  color: #B91C1C !important;
+  border-color: #FECDD3 !important;
+}
+
+.bb-admin-layout .status-partially-paid,
+.bb-admin-layout .status-partially_paid,
+.admin-app .status-partially-paid,
+.admin-app .status-partially_paid {
+  --status-bg: #FFF3E5;
+  --status-text: #9A3412;
+  --status-border: #FED7AA;
+  background-color: #FFF3E5 !important;
+  color: #9A3412 !important;
+  border-color: #FED7AA !important;
+}
+
+.bb-admin-layout .status-cancelled,
+.admin-app .status-cancelled {
+  --status-bg: #FDECEC;
+  --status-text: #B91C1C;
+  --status-border: #FECDD3;
+  background-color: #FDECEC !important;
+  color: #B91C1C !important;
+  border-color: #FECDD3 !important;
+}
+
+.bb-admin-layout .status-returned,
+.admin-app .status-returned {
+  --status-bg: #FFF5D9;
+  --status-text: #92400E;
+  --status-border: #FDE68A;
+  background-color: #FFF5D9 !important;
+  color: #92400E !important;
+  border-color: #FDE68A !important;
+}
+
+.bb-admin-layout .status-refunded,
+.admin-app .status-refunded {
+  --status-bg: #F3ECFF;
+  --status-text: #6D28D9;
+  --status-border: #DDD6FE;
+  background-color: #F3ECFF !important;
+  color: #6D28D9 !important;
+  border-color: #DDD6FE !important;
+}
+
+.bb-admin-layout .status-active,
+.bb-admin-layout .status-in-stock,
+.bb-admin-layout .status-in_stock,
+.admin-app .status-active,
+.admin-app .status-in-stock {
+  --status-bg: #EAF8EE;
+  --status-text: #166534;
+  --status-border: #BBF7D0;
+  background-color: #EAF8EE !important;
+  color: #166534 !important;
+  border-color: #BBF7D0 !important;
+}
+
+.bb-admin-layout .status-inactive,
+.bb-admin-layout .status-draft,
+.admin-app .status-inactive,
+.admin-app .status-draft {
+  --status-bg: #F1F5F9;
+  --status-text: #475569;
+  --status-border: #E2E8F0;
+  background-color: #F1F5F9 !important;
+  color: #475569 !important;
+  border-color: #E2E8F0 !important;
+}
+
+.bb-admin-layout .status-low-stock,
+.bb-admin-layout .status-low_stock,
+.admin-app .status-low-stock {
+  --status-bg: #FFF3E5;
+  --status-text: #9A3412;
+  --status-border: #FED7AA;
+  background-color: #FFF3E5 !important;
+  color: #9A3412 !important;
+  border-color: #FED7AA !important;
+}
+
+.bb-admin-layout .status-out-of-stock,
+.bb-admin-layout .status-out_of_stock,
+.admin-app .status-out-of-stock {
+  --status-bg: #FDECEC;
+  --status-text: #B91C1C;
+  --status-border: #FECDD3;
+  background-color: #FDECEC !important;
+  color: #B91C1C !important;
+  border-color: #FECDD3 !important;
+}
+
+.bb-admin-layout .status-waiting,
+.admin-app .status-waiting {
+  --status-bg: #FFF3E5;
+  --status-text: #9A3412;
+  --status-border: #FED7AA;
+  background-color: #FFF3E5 !important;
+  color: #9A3412 !important;
+  border-color: #FED7AA !important;
+}
+
+.bb-admin-layout .status-resolved,
+.admin-app .status-resolved {
+  --status-bg: #E7F8F5;
+  --status-text: #115E59;
+  --status-border: #99F6E4;
+  background-color: #E7F8F5 !important;
+  color: #115E59 !important;
+  border-color: #99F6E4 !important;
+}
+
+/* Badge Color Classes (Overriding any Bootstrap white-text defaults) */
+.bb-admin-layout .badge.bb-badge-warning,
+.bb-admin-layout .badge.bb-badge-orange,
+.bb-admin-layout .bb-badge-warning,
+.bb-admin-layout .bb-badge-orange {
+  background-color: #FFF3E5 !important;
+  color: #9A3412 !important;
+  border: 1px solid #FED7AA !important;
+}
+
+.bb-admin-layout .badge.bb-badge-danger,
+.bb-admin-layout .badge.bb-badge-red,
+.bb-admin-layout .bb-badge-danger,
+.bb-admin-layout .bb-badge-red {
+  background-color: #FDECEC !important;
+  color: #B91C1C !important;
+  border: 1px solid #FECDD3 !important;
+}
+
+.bb-admin-layout .badge.bb-badge-success,
+.bb-admin-layout .badge.bb-badge-green,
+.bb-admin-layout .bb-badge-success,
+.bb-admin-layout .bb-badge-green {
+  background-color: #EAF8EE !important;
+  color: #166534 !important;
+  border: 1px solid #BBF7D0 !important;
+}
+
+.bb-admin-layout .badge.bb-badge-info,
+.bb-admin-layout .badge.bb-badge-blue,
+.bb-admin-layout .bb-badge-info,
+.bb-admin-layout .bb-badge-blue {
+  background-color: #EAF1FF !important;
+  color: #1D4ED8 !important;
+  border: 1px solid #BFDBFE !important;
+}
+
+.bb-admin-layout .badge.bb-badge-purple,
+.bb-admin-layout .bb-badge-purple {
+  background-color: #F3ECFF !important;
+  color: #6D28D9 !important;
+  border: 1px solid #DDD6FE !important;
+}
+
+.bb-admin-layout .badge.bb-badge-teal,
+.bb-admin-layout .bb-badge-teal {
+  background-color: #E7F8F5 !important;
+  color: #115E59 !important;
+  border: 1px solid #99F6E4 !important;
+}
+
+.bb-admin-layout .badge.bb-badge-indigo,
+.bb-admin-layout .bb-badge-indigo {
+  background-color: #EEF0FF !important;
+  color: #3730A3 !important;
+  border: 1px solid #C7D2FE !important;
+}
+
+.bb-admin-layout .badge.bb-badge-burgundy,
+.bb-admin-layout .bb-badge-burgundy {
+  background-color: #F5EBEE !important;
+  color: #650D23 !important;
+  border: 1px solid #FECDD3 !important;
+}
+
+.bb-admin-layout .badge.bb-badge-amber,
+.bb-admin-layout .bb-badge-amber {
+  background-color: #FFF5D9 !important;
+  color: #92400E !important;
+  border: 1px solid #FDE68A !important;
+}
+
+.bb-admin-layout .badge.bb-badge-neutral,
+.bb-admin-layout .bb-badge-neutral {
+  background-color: #F1F5F9 !important;
+  color: #475569 !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+/* Dashboard Needs Your Attention solid counters */
+.bb-admin-layout .bb-attention-counter {
+  min-width: 38px;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Sidebar solid notification counters */
+.bb-admin-layout .bb-sidebar-counter {
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 9999px;
+  line-height: 1.2;
+}
+.bb-admin-layout .bb-sidebar-counter.counter-chat {
+  background-color: #B91C1C !important;
+  color: #FFFFFF !important;
+}
+.bb-admin-layout .bb-sidebar-counter.counter-orders {
+  background-color: #9A3412 !important;
+  color: #FFFFFF !important;
+}
+
+/* Timeline Dot Component */
+.timeline {
+  position: relative;
+  border-left: 2px solid var(--admin-border);
+}
+.timeline .timeline-item {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.timeline .timeline-dot {
+  position: absolute;
+  left: -7px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #2563EB;
+}
+.timeline .timeline-dot.completed { background-color: #15803D; }
+.timeline .timeline-dot.current { background-color: #2563EB; }
+.timeline .timeline-dot.cancelled { background-color: #B91C1C; }
+
+/* Phase 05: Stat Cards & Icon Boxes */
+.bb-stat-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bb-stat-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.bb-stat-card-blue { border-top: 3px solid #2563EB; }
+.bb-stat-card-green { border-top: 3px solid #15803D; }
+.bb-stat-card-red { border-top: 3px solid #B91C1C; }
+.bb-stat-card-orange { border-top: 3px solid #C2410C; }
+.bb-stat-card-purple { border-top: 3px solid #7C3AED; }
+.bb-stat-card-teal { border-top: 3px solid #0F766E; }
+.bb-stat-card-pink { border-top: 3px solid #BE185D; }
+.bb-stat-card-burgundy { border-top: 3px solid #650D23; }
+
+.bb-stat-card .stat-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--admin-text-secondary);
+}
+
+.bb-stat-card .stat-value {
+  font-size: var(--admin-font-size-financial);
+  font-weight: 700;
+  color: var(--admin-text-primary);
+  margin: 0.35rem 0;
+  letter-spacing: -0.02em;
+}
+
+.bb-stat-card .stat-hint {
+  font-size: 13px;
+  color: var(--admin-text-secondary);
+}
+
+/* Icon Box Utilities */
+.bb-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.bb-icon-box-blue { background-color: #EAF1FF; color: #2563EB; }
+.bb-icon-box-green { background-color: #EAF8EE; color: #15803D; }
+.bb-icon-box-red { background-color: #FFF0F0; color: #B91C1C; }
+.bb-icon-box-orange { background-color: #FFF3E5; color: #C2410C; }
+.bb-icon-box-purple { background-color: #F3ECFF; color: #7C3AED; }
+.bb-icon-box-teal { background-color: #E7F8F5; color: #0F766E; }
+.bb-icon-box-pink { background-color: #FCEAF4; color: #BE185D; }
+.bb-icon-box-indigo { background-color: #EEF0FF; color: #4338CA; }
+.bb-icon-box-burgundy { background-color: #F5EBEE; color: #650D23; }
+.bb-icon-box-sky { background-color: #E0F2FE; color: #0284C7; }
+.bb-icon-box-amber { background-color: #FEF3C7; color: #D97706; }
+
+/* Phase 03: Sidebar Module Icon Wrappers */
+.bb-sidebar-icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.bb-sidebar-icon-dashboard { background-color: #F5EBEE; color: #650D23; }
+.bb-sidebar-icon-sales { background-color: #EAF1FF; color: #2563EB; }
+.bb-sidebar-icon-products { background-color: #F3ECFF; color: #7C3AED; }
+.bb-sidebar-icon-inventory { background-color: #FFF3E5; color: #C2410C; }
+.bb-sidebar-icon-purchases { background-color: #EEF0FF; color: #4338CA; }
+.bb-sidebar-icon-customers { background-color: #E7F8F5; color: #0F766E; }
+.bb-sidebar-icon-delivery { background-color: #E0F2FE; color: #0284C7; }
+.bb-sidebar-icon-accounts { background-color: #EAF8EE; color: #15803D; }
+.bb-sidebar-icon-reports { background-color: #F3ECFF; color: #7C3AED; }
+.bb-sidebar-icon-marketing { background-color: #FCEAF4; color: #BE185D; }
+.bb-sidebar-icon-support { background-color: #E7F8F5; color: #0F766E; }
+.bb-sidebar-icon-website { background-color: #EAF1FF; color: #2563EB; }
+.bb-sidebar-icon-settings { background-color: #EEF0FF; color: #4338CA; }
+
+/* Group background tint when expanded or active */
+.bb-admin-nav-group-btn.has-active {
+  background-color: #F8FAFC;
+}
+.bb-admin-nav-group.group-dashboard .bb-admin-nav-link.active { background-color: #F5EBEE; color: #650D23; }
+.bb-admin-nav-group.group-sales .bb-admin-nav-sublink.active { background-color: #EAF1FF; color: #2563EB; font-weight: 600; }
+.bb-admin-nav-group.group-products .bb-admin-nav-sublink.active { background-color: #F3ECFF; color: #7C3AED; font-weight: 600; }
+.bb-admin-nav-group.group-inventory .bb-admin-nav-sublink.active { background-color: #FFF3E5; color: #C2410C; font-weight: 600; }
+.bb-admin-nav-group.group-purchases .bb-admin-nav-sublink.active { background-color: #EEF0FF; color: #4338CA; font-weight: 600; }
+.bb-admin-nav-group.group-customers .bb-admin-nav-sublink.active { background-color: #E7F8F5; color: #0F766E; font-weight: 600; }
+.bb-admin-nav-group.group-delivery .bb-admin-nav-sublink.active { background-color: #E0F2FE; color: #0284C7; font-weight: 600; }
+.bb-admin-nav-group.group-accounts .bb-admin-nav-sublink.active { background-color: #EAF8EE; color: #15803D; font-weight: 600; }
+.bb-admin-nav-group.group-reports .bb-admin-nav-sublink.active { background-color: #F3ECFF; color: #7C3AED; font-weight: 600; }
+.bb-admin-nav-group.group-marketing .bb-admin-nav-sublink.active { background-color: #FCEAF4; color: #BE185D; font-weight: 600; }
+.bb-admin-nav-group.group-support .bb-admin-nav-sublink.active { background-color: #E7F8F5; color: #0F766E; font-weight: 600; }
+.bb-admin-nav-group.group-website .bb-admin-nav-sublink.active { background-color: #EAF1FF; color: #2563EB; font-weight: 600; }
+.bb-admin-nav-group.group-settings .bb-admin-nav-sublink.active { background-color: #EEF0FF; color: #4338CA; font-weight: 600; }
+
+/* Step Number Badges for Forms */
+.bb-step-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.bb-step-blue { background-color: #EAF1FF; color: #2563EB; border: 1px solid #BFDBFE; }
+.bb-step-teal { background-color: #E7F8F5; color: #0F766E; border: 1px solid #99F6E4; }
+.bb-step-purple { background-color: #F3ECFF; color: #7C3AED; border: 1px solid #DDD6FE; }
+.bb-step-green { background-color: #EAF8EE; color: #15803D; border: 1px solid #BBF7D0; }
+.bb-step-burgundy { background-color: #F5EBEE; color: #650D23; border: 1px solid #FECDD3; }
+
+/* Mobile responsive */
+@media (max-width: 991px) {
+  .bb-admin-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .bb-admin-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .bb-admin-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1035;
+  }
+
+  .bb-admin-content {
+    padding: 1rem;
+  }
+}

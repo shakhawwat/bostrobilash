@@ -1,0 +1,246 @@
+/* Global Application Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-bangla);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Offset for fixed mobile bottom navigation */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Prevent layout shift & horizontal scrolling without breaking sticky positioning */
+html, body {
+  overflow-x: clip;
+  width: 100%;
+}
+
+/* Storefront Black & Ash-Gray Fine-Grain Noise Background */
+.bb-storefront-wrapper {
+  background-color: #121212;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Premium matte black fabric weave texture & ash-gray grain noise */
+.bb-storefront-wrapper::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-repeat: repeat;
+  background-size: 160px 160px, 4px 4px, 4px 4px;
+  opacity: 0.10; /* Subtle matte fabric weave and fine-grain texture */
+}
+
+/* Traditional Bengali White Thread Embroidery (কালো কাপড়ের ওপর সাদা সুতার ঐতিহ্যবাহী নকশী হাতের কাজ) */
+.bb-storefront-wrapper::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("/images/embroidery-pattern.svg");
+  background-repeat: repeat;
+  background-size: 600px 600px;
+  opacity: 0.075; /* Soft, low-contrast 7.5% opacity for refined, handcrafted white thread motifs */
+}
+
+@media (max-width: 768px) {
+  .bb-storefront-wrapper::after {
+    background-size: 460px 460px;
+  }
+}
+
+.bb-storefront-wrapper > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ensure storefront section backgrounds and cards complement the matte dark background */
+.bb-storefront-wrapper .bb-hero-section,
+.bb-storefront-wrapper .bb-brand-story {
+  background-color: var(--store-surface, #181818) !important;
+  border-color: var(--store-border, #454545) !important;
+}
+
+.bb-storefront-wrapper .bb-search-input {
+  background-color: var(--store-input, #242424) !important;
+  border-color: var(--store-border, #454545) !important;
+  color: var(--store-text-primary, #F5F5F5) !important;
+}
+
+.bb-storefront-wrapper .bb-search-button {
+  color: var(--store-accent, #D9C29A) !important;
+}
+
+.bb-storefront-wrapper .bb-icon-btn {
+  color: var(--store-icon, #D4D4D4) !important;
+}
+
+.bb-storefront-wrapper .bb-nav-item a {
+  color: var(--store-text-primary, #F5F5F5) !important;
+}
+
+.bb-storefront-wrapper .bb-nav-item a:hover {
+  color: var(--store-accent, #D9C29A) !important;
+}
+
+.bb-storefront-wrapper .bb-hero-desc,
+.bb-storefront-wrapper .text-muted {
+  color: var(--store-text-muted, #A3A3A3) !important;
+}
+
+.bb-storefront-wrapper .bb-footer {
+  background-color: #101010 !important;
+  border-color: var(--store-border, #454545) !important;
+}
+
+.bb-storefront-wrapper .bb-product-card {
+  background-color: var(--store-surface, #181818) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  border-radius: 22px !important;
+}
+
+.bb-storefront-wrapper .bb-product-card:hover {
+  border-color: rgba(217, 194, 154, 0.45) !important;
+}
+
+.bb-storefront-wrapper .bb-product-title {
+  color: var(--store-text-primary, #F5F5F5) !important;
+}
+
+.bb-storefront-wrapper .bb-category-name {
+  color: var(--store-text-primary, #F5F5F5) !important;
+}
+
+.bb-storefront-wrapper .bb-info-card {
+  background-color: var(--store-card, #202020) !important;
+  border-color: var(--store-border, #454545) !important;
+}
+
+.bb-storefront-wrapper .bb-info-icon-box {
+  background-color: var(--store-surface, #181818) !important;
+}
+
+.bb-storefront-wrapper .card {
+  background-color: var(--store-card, #202020) !important;
+  border-color: var(--store-border, #454545) !important;
+  color: var(--store-text-secondary, #D4D4D4) !important;
+}
+
+.bb-storefront-wrapper h1,
+.bb-storefront-wrapper h2,
+.bb-storefront-wrapper h3,
+.bb-storefront-wrapper h4,
+.bb-storefront-wrapper h5,
+.bb-storefront-wrapper h6 {
+  color: #f9fafb;
+}
+
+.bb-storefront-wrapper .table {
+  color: #f3f4f6 !important;
+  border-color: #2e2e2e !important;
+}
+
+.bb-storefront-wrapper .table-light {
+  background-color: #222222 !important;
+  color: #f3f4f6 !important;
+}
+
+.bb-storefront-wrapper .table-light th {
+  background-color: #222222 !important;
+  color: #f3f4f6 !important;
+}
+
+.bb-storefront-wrapper .table td,
+.bb-storefront-wrapper .table th {
+  border-color: #2a2a2a !important;
+}
+
+.bb-storefront-wrapper .bg-light {
+  background-color: #222222 !important;
+}
+
+.bb-storefront-wrapper .text-dark {
+  color: #f3f4f6 !important;
+}
+
+.bb-storefront-wrapper .form-control,
+.bb-storefront-wrapper .form-select {
+  background-color: #202020 !important;
+  border-color: #333333 !important;
+  color: #eeeeee !important;
+}
+
+.bb-storefront-wrapper .form-control:focus,
+.bb-storefront-wrapper .form-select:focus {
+  background-color: #222222 !important;
+  border-color: var(--color-gold) !important;
+  color: #ffffff !important;
+}
+
+.bb-storefront-wrapper .bb-mobile-bottom-nav {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 1040 !important;
+  background-color: #161616 !important;
+  border-color: #262626 !important;
+}
+
+.bb-storefront-wrapper .bb-bottom-nav-item {
+  color: #9ca3af !important;
+}
+
+.bb-storefront-wrapper .bb-bottom-nav-item.active {
+  color: var(--color-primary) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

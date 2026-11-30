@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <circle cx="100" cy="100" r="96" fill="#FAF8F5" stroke="#E5E7EB" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="80" fill="#FFF2D2" opacity="0.35"/>
+  <path d="M80 75 L120 75 L130 135 L70 135 Z" fill="#650D23" opacity="0.15"/>
+  <circle cx="100" cy="62" r="14" fill="#079F95" opacity="0.25"/>
+  <text x="100" y="160" font-family="'Hind Siliguri', sans-serif" font-size="13" font-weight="600" fill="#650D23" text-anchor="middle">ক্যাটাগরি</text>
+</svg>
